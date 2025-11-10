@@ -1,0 +1,46 @@
+using System;
+using System.Numerics;
+
+namespace MyProject
+{
+    class Program
+    {
+        public static void Main(string[] args)
+        {
+            var a = 4;
+            var b = 4;
+            var c = 1;
+            var resh = Tranning2(a, b, c);
+            Console.WriteLine(string.Join(',', resh));
+        }
+
+        public static string[] Tranning2(double a, double b, double c)
+        {
+            var D = (b * b) - 4 * a * c;
+
+            if (D < 0)
+            {
+                var text = "Отрицательный дискрименаннт, решений нет";
+                return [text];
+            }
+
+            if (D > 0)
+            {
+                var Koren_D = Math.Sqrt(D);
+                var x1 = (-b + Koren_D) / (2 * a);
+                var x2 = (-b - Koren_D) / (2 * a);
+                return [x1.ToString(), x2.ToString()];
+            }
+
+            if (D == 0)
+            {
+                var x = (-b) / (2 * a);
+                return [x.ToString()];
+            }
+
+            var h = "ничего";
+            return [h];
+
+        }
+    }
+}
